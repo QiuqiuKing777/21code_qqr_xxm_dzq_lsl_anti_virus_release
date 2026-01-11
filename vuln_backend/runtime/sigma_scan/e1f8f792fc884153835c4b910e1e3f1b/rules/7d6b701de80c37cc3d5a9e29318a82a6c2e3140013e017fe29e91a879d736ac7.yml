@@ -1,0 +1,41 @@
+id: 26c018aa-c99b-4a43-bc20-03766e438554
+title: lab4-1
+detection:
+  condition: selection1 or selection2 or selection3 or selection4
+  selection1:
+    EventID: 13
+    Image|endswith: \reg.exe
+    Details|contains: .exe
+    TargetObject|contains: \Software\Microsoft\Windows\CurrentVersion\Run\
+  selection2:
+    EventID: 2
+    TargetFilename|contains:
+    - \Users\
+    TargetFilename|endswith:
+    - .wnry
+    - .WNCRYT
+    - .WNRY
+    - .wncry
+    - .WNCry
+  selection3:
+    EventID: 11
+    TargetFilename|contains:
+    - \Users\
+    TargetFilename|endswith:
+    - .wnry
+    - .WNCRYT
+    - .WNRY
+    - .wncry
+    - .WNCry
+  selection4:
+    EventID: 1
+    Image|endswith: \cmd.exe
+    CommandLine|contains:
+    - vssadmin delete shadows
+    - wmic shadowcopy delete
+    - bcdedit /set
+    - recoveryenabled no
+    - wbadmin delete catalog
+logsource:
+  product: windows
+  service: sysmon
